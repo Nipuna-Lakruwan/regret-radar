@@ -7,6 +7,8 @@ Will a Sri Lankan attraction disappoint you? Regret Radar answers twice:
 
 **Live app:** https://huggingface.co/spaces/nipuna02/regret-radar
 
+**Demo video:** [2 minutes 21 seconds](demo/regret_radar_demo.mp4)
+
 "Disappointed" means 3 stars or fewer out of 5.
 
 ## Results
