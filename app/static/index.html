@@ -74,7 +74,7 @@ textarea{min-height:190px;resize:vertical}
     <circle cx="910" cy="95" r="46" fill="#ffb703"/><g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"><circle cx="910" cy="95" r="80"/><circle cx="910" cy="95" r="118"/></g>
     <path class="sweep" d="M910 95 L1028 95 A118 118 0 0 0 1000 19 Z" fill="url(#b)"/>
     <path d="M0 175 Q160 120 330 160 T640 150 T960 160 T1200 135 V230 H0Z" fill="#4aa9a4"/>
-    <path d="M610 185 Q616 92 640 84 Q700 70 762 82 Q786 88 800 215 L604 215Z" fill="#b5653a"/><path d="M712 76 Q786 80 794 185 L735 185 Q745 120 712 76Z" fill="#8a4526"/><path d="M632 88 Q700 66 770 85 L764 92 Q700 78 638 95Z" fill="#2f7d4f"/>
+    <path d="M610 185 Q616 92 640 84 Q700 70 762 82 Q786 88 800 215 L604 215Z" fill="#b5653a"/><path d="M712 76 Q786 80 800 215 L735 215 Q745 120 712 76Z" fill="#8a4526"/><path d="M632 88 Q700 66 770 85 L764 92 Q700 78 638 95Z" fill="#2f7d4f"/>
     <path d="M0 200 Q200 165 420 190 T820 182 T1200 188 V230 H0Z" fill="#0b6b62"/><path d="M0 216 Q300 192 640 212 T1200 206 V230 H0Z" fill="#003d47"/>
   </svg>
 </header>
@@ -105,9 +105,11 @@ textarea{min-height:190px;resize:vertical}
   <div><h2>How it works</h2><p>“Disappointed” means a visitor gave 3 stars or fewer out of 5. The models learned from <span id="n">16,128</span> reviews of 76 attractions, written up to <span id="last">2023</span>.</p><p>Before the trip, a gradient boosting model reads each place's record, its season and its common complaints. After the trip, a stacked ensemble joins word models, boosted trees and a DistilBERT language model.</p></div>
   <div><h2>How far to trust it</h2><p id="scores"></p><p>People who write reviews are not all visitors, and places change. Use this as a hint, not as a verdict on a place or its people.</p><p>Data: <a href="https://doi.org/10.57967/hf/9407">Sri Lankan Tourism Review Incongruence</a>, from <a href="https://doi.org/10.17632/2nbvx5m4hs.1">Sewwandi (2023)</a>, CC BY 4.0.</p></div>
 </div></section>
+<!--engine-->
 <script>
 {
-const $=i=>document.getElementById(i),pct=x=>Math.round(x*100)+'%'
+window.radarProgress=(a,b)=>{const g=document.querySelector('#f2 .go');if(g.disabled)g.textContent=`Loading the language model, ${a.toFixed(0)} of ${b.toFixed(0)} MB`}
+const $=i=>document.getElementById(i),pct=x=>x<.005?'Under 1%':x>.995?'Over 99%':Math.round(x*100)+'%'
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';')
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 let month=new Date().getMonth()+1
@@ -119,6 +121,7 @@ const person=r=>`<svg viewBox="0 0 24 48" class="${r?'r':''}"><circle cx="12" cy
 function months(){$('months').innerHTML=M.map((m,i)=>`<button type="button" aria-pressed="${i+1===month}" data-m="${i+1}">${m}</button>`).join('')}
 $('months').onclick=e=>{const b=e.target.closest('button');if(b){month=+b.dataset.m;months();ask1()}}
 async function call(url,body){
+  if(window.radarLocal)return window.radarLocal(url,body)
   const r=await fetch(url,body&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
   if(!r.ok){const d=(await r.json().catch(()=>({}))).detail;throw Error(typeof d==='string'?d:'Please write at least one full sentence.')}
   return r.json()}
@@ -154,9 +157,9 @@ $('f2').onsubmit=e=>{e.preventDefault();ask2()}
 $('ex').innerHTML=Object.keys(EX).map(k=>`<button type="button">${k}</button>`).join('')
 $('ex').onclick=e=>{const b=e.target.closest('button');if(b){$('text').value=EX[b.textContent];ask2()}}
 const tab=n=>{for(const i of[1,2]){$('t'+i).setAttribute('aria-selected',i===n);$('p'+i).hidden=i!==n}}
-$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2)
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>{tab(2);window.radarWarm?.()}
 months()
-call('/api/options').then(o=>{
+const boot=()=>call('/api/options').then(o=>{
   const list=Object.entries(o.places).map(([k,v])=>`<optgroup label="${esc(k)}">${v.map(p=>`<option>${esc(p)}</option>`).join('')}</optgroup>`).join('')
   $('place').innerHTML=list;$('place2').innerHTML='<option value="">Not sure</option>'+list
   $('country').innerHTML=o.countries.map(c=>`<option>${esc(c)}</option>`).join('')+'<option value="Other">Another country</option>'
@@ -164,6 +167,8 @@ call('/api/options').then(o=>{
   $('n').textContent=o.reviews.toLocaleString('en');$('last').textContent=o.last
   if(o.scores)$('scores').textContent=o.scores.text
   ask1()}).catch(()=>{$('e1').textContent='The server did not answer. Reload the page in a moment.'})
+// the web version has an engine module, which must run first
+if(document.querySelector('script[type=module]'))addEventListener('DOMContentLoaded',boot);else boot()
 }
 </script>
 </body>

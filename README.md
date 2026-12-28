@@ -34,10 +34,18 @@ The review reader clearly beats its baseline. The before-trip model does not: Li
     python src/evaluate.py test     # final test, 2020 to 2023
     python src/figures.py           # charts
     python src/radar.py             # build the app's models
+    python src/export_web.py onnx   # browser version: DistilBERT as an 8-bit file (needs onnx and onnxruntime)
+    python src/export_web.py        # browser version: page and model numbers
+    python src/export_web.py checks && node tests/check_web.mjs   # browser answers match Python
     python -m pytest tests
     uvicorn app.main:app --port 7860
 
 Tested with Python 3.9.
+
+## Two ways to run the app
+
+- `app/` is a FastAPI server that runs the Python models. The `Dockerfile` packs it for any container host.
+- `web/` is the live version. The same models run inside the visitor's browser, so review text is never sent anywhere. On 150 reviews its answers match Python to 6 decimal places when given the same DistilBERT numbers. The smaller 8-bit DistilBERT it downloads changed the final answer on 4 of those 150.
 
 ## Limits
 

@@ -7,9 +7,9 @@ from sklearn.metrics import f1_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from clean import KEEP, RAW, clean, fix_encoding
-from features import HISTORY, add_history, load, split
+from features import HISTORY, ROOT, add_history, load, split
 from models import best_cutoff, forward_folds
-from radar import sentences
+from radar import next_month_table, sentences
 
 
 def test_encoding_is_repaired_and_good_text_is_kept():
@@ -82,3 +82,10 @@ def test_sentences_keep_every_character():
     text = "Lovely view! The queue was long... Too long.\nWould not return"
     assert "".join(sentences(text)) == text
     assert len(sentences(text)) == 4
+
+
+def test_app_table_has_every_place_and_month_once():
+    grid, lands = next_month_table(pd.read_csv(ROOT / "data/processed/reviews_clean.csv"))
+    assert len(grid) == 76 * 12
+    assert not grid.duplicated(["place", "travel_month"]).any()
+    assert all(0 < r < 1 for r in lands.values())

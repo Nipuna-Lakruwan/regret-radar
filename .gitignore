@@ -4,3 +4,4 @@ __pycache__/
 data/
 catboost_info/
 .DS_Store
+web/model/distilbert/onnx/

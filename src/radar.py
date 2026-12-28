@@ -15,18 +15,21 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "September", "October", "November", "December"]
 
 
+GRID = "(place table)"  # stands in for a country; the data has a real "Unknown"
+
+
 def next_month_table(clean):
     """History of every place, travel month and country as it stands after the last review."""
     now = int(clean.pub_index.max()) + 1
     places = clean.drop_duplicates("place")[["place", "place_type", "city", "district"]]
     blank = dict(title="", text="", rating=4, disappointed=0, pub_index=now, pub_year=now // 12, pub_month=1)
-    grid = places.merge(pd.DataFrame({"travel_month": range(1, 13)}), how="cross").assign(country="Unknown", **blank)
+    grid = places.merge(pd.DataFrame({"travel_month": range(1, 13)}), how="cross").assign(country=GRID, **blank)
     lands = pd.DataFrame({"country": sorted(clean.country.unique())}).assign(
         **places.iloc[0].to_dict(), travel_month=1, **blank)
     full = add_history(pd.concat([clean, grid, lands], ignore_index=True))
     new = full[full.pub_index == now]
-    return (new[new.country == "Unknown"].reset_index(drop=True),
-            new[new.country != "Unknown"].set_index("country").country_rate.to_dict())
+    return (new[new.country == GRID].reset_index(drop=True),
+            new[new.country != GRID].set_index("country").country_rate.to_dict())
 
 
 def complaints(clean):
