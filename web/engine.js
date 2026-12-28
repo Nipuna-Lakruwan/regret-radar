@@ -105,7 +105,15 @@ export function pool(data, size) {
   return v.map(x => x / Math.sqrt(s))
 }
 
-if (typeof window !== 'undefined') {
+// Long reviews are cut to 256 pieces. Python keeps the end marker (102) when it cuts; this library drops it.
+export const encoder = (tok, net) => async text => {
+  const x = tok(text, { truncation: true, max_length: 256 }), ids = x.input_ids.data
+  ids[ids.length - 1] = 102n
+  const { last_hidden_state: h } = await net(x)
+  return pool(h.data, h.dims[2])
+}
+
+if (typeof window !== 'undefined' && document.getElementById('f2')) {
   const engine = fetch('radar.json').then(r => { if (!r.ok) throw Error('The model file did not load.'); return r.json() }).then(d => new Engine(d))
   let language
   const load = () => language ||= (async () => {
@@ -117,7 +125,7 @@ if (typeof window !== 'undefined') {
     const progress_callback = e => { if (e.status === 'progress') { seen[e.file] = [e.loaded, e.total]; const [a, b] = Object.values(seen).reduce((s, x) => [s[0] + x[0], s[1] + x[1]], [0, 0]); window.radarProgress?.(a / 1e6, b / 1e6) } }
     const tok = await T.AutoTokenizer.from_pretrained('distilbert')
     const net = await T.AutoModel.from_pretrained('distilbert', { dtype: 'q8', device: 'wasm', progress_callback })
-    return async text => { const { last_hidden_state: h } = await net(tok(text, { truncation: true, max_length: 256 })); return pool(h.data, h.dims[2]) }
+    return encoder(tok, net)
   })().catch(e => { language = null; console.error(e); throw Error('The language model did not load. Check your connection and try again.') })
   window.radarWarm = () => load().catch(() => {}) // start the download when the review tab opens
   window.radarLocal = async (url, body) => {

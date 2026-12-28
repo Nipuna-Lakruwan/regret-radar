@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>Browser check</title>
+<!-- Compares the real browser, language model included, with Python.
+     Run python src/export_web.py checks, then python -m http.server 7862 in the project folder,
+     and open http://localhost:7862/tests/check_browser.html -->
+<pre id="o">Working…</pre>
+<script type="module">
+import { Engine, encoder } from '../web/engine.js'
+const T = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5')
+T.env.allowRemoteModels = false; T.env.allowLocalModels = true; T.env.localModelPath = new URL('../web/model/', location.href).href
+const get = async f => (await fetch(f)).json()
+const e = new Engine(await get('../web/radar.json')), { reviews } = await get('../data/processed/web_checks.json')
+const encode = encoder(await T.AutoTokenizer.from_pretrained('distilbert'), await T.AutoModel.from_pretrained('distilbert', { dtype: 'q8', device: 'wasm' }))
+const rows = []
+for (const r of reviews) {
+  const v = await encode('. ' + r.text), p = e.score(r.text, v, e.row.get(r.place) + 1)
+  rows.push({ gap: Math.abs(p - r.full), flip: (p >= e.cutoff) !== (r.full >= e.cutoff), same: v.reduce((s, x, i) => s + x * r.vector[i], 0) })
+}
+window.out = { reviews: rows.length, mean_gap: rows.reduce((s, x) => s + x.gap, 0) / rows.length, largest_gap: Math.max(...rows.map(x => x.gap)),
+  different_answers: rows.filter(x => x.flip).length, lowest_similarity: Math.min(...rows.map(x => x.same)) }
+document.getElementById('o').textContent = JSON.stringify(window.out, null, 1)
+</script>

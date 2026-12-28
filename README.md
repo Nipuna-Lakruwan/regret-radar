@@ -45,7 +45,7 @@ Tested with Python 3.9.
 ## Two ways to run the app
 
 - `app/` is a FastAPI server that runs the Python models. The `Dockerfile` packs it for any container host.
-- `web/` is the live version. The same models run inside the visitor's browser, so review text is never sent anywhere. On 150 reviews its answers match Python to 6 decimal places when given the same DistilBERT numbers. The smaller 8-bit DistilBERT it downloads changed the final answer on 4 of those 150.
+- `web/` is the live version. The same models run inside the visitor's browser, so review text is never sent anywhere. On 150 reviews its answers match Python to 6 decimal places when given the same DistilBERT numbers. The smaller 8-bit DistilBERT it downloads changed the chance by 1 point on average and the final answer on 4 of those 150 (`tests/check_browser.html`).
 
 ## Limits
 
