@@ -1,0 +1,9 @@
+step,reason,rows_changed,rows_left
+Load raw data,Starting point,0,16156
+Repair broken characters,"Saved with the wrong encoding, e.g. 'cafÃ©' for 'café'",1998,16156
+Tidy spacing,Only extra spaces and line breaks removed,8176,16156
+Remove impossible dates,Published before the trip happened,12,16144
+Remove repeated reviews,Same text twice could appear in both training and test data,16,16128
+Correct districts,Four places had the wrong district,884,16128
+Create target,"disappointed = 1 when the rating is 1, 2 or 3 stars",0,16128
+Drop unsafe columns,Columns that reveal or follow the answer,0,16128

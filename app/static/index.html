@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regret Radar</title>
+<meta name="description" content="Will this Sri Lankan attraction disappoint you? Check before you go, or read what a review really says.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23006d77'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2.5'/><circle cx='16' cy='16' r='3.5' fill='%23ffb703'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{--sea:#006d77;--deep:#003d47;--sun:#ffb703;--ink:#0b2b31;--soft:#4b666b;--line:#c9dcdc;--low:#15803d;--mid:#b45309;--bad:#c1121f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1120px;margin:auto;padding-inline:max(5vw,16px)}
+header{background:linear-gradient(#0a8f98,#7cc6bf);color:#fff;position:relative;overflow:hidden}
+header .in{position:relative;padding-block:44px 150px}
+h1{font-size:clamp(40px,7vw,64px);line-height:1;margin:0 0 12px;font-weight:800;letter-spacing:-.02em;color:#fff}
+header p{font-size:20px;max-width:30em;margin:0;color:#fff;text-shadow:0 1px 6px #00414a66}
+header svg{position:absolute;inset:auto 0 -1px 0;width:100%;height:230px;overflow:visible}
+.sweep{transform-origin:910px 95px;animation:s 9s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sweep{animation:none}}
+nav{background:var(--deep)}
+nav .in{display:flex;gap:4px}
+nav button{flex:1;max-width:240px;border:0;background:none;color:#cfe6e6;font:600 17px Figtree,system-ui,sans-serif;padding:16px 12px;cursor:pointer;border-bottom:4px solid transparent}
+nav button[aria-selected=true]{color:#fff;border-color:var(--sun)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{padding-block:36px 56px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:28px}}
+h2{font-size:28px;line-height:1.15;margin:0 0 18px}
+h3{font-size:18px;margin:28px 0 10px}
+label,.lab{display:block;font-weight:600;margin:18px 0 6px}
+select,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:10px;padding:11px 12px}
+select:focus,textarea:focus{border-color:var(--sea)}
+textarea{min-height:190px;resize:vertical}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.months button,.ex button{font:600 15px Figtree,system-ui,sans-serif;min-height:44px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+.months button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.go{margin-top:22px;width:100%;min-height:52px;border:0;border-radius:10px;background:var(--sun);color:#2b1d00;font:800 18px Figtree,system-ui,sans-serif;cursor:pointer}
+.go:hover{background:#ffc733}.go:disabled{opacity:.6}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ex button{padding:0 14px}
+.big{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:800;margin:0 0 8px}
+.tag{display:inline-block;color:#fff;font-weight:800;border-radius:8px;padding:5px 12px;margin-bottom:14px}
+.low{background:var(--low)}.medium{background:var(--mid)}.high{background:var(--bad)}
+.people{display:flex;gap:6px;margin:18px 0 8px}
+.people svg{width:9%;max-width:44px;height:auto;fill:#b9d3d3}.people .r{fill:var(--bad)}
+.soft{color:var(--soft)}
+.cal{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;align-items:end;height:130px}
+.cal div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--soft)}
+.cal i{display:block;background:#9cc9c9;border-radius:5px 5px 0 0;min-height:3px}
+.cal .on{font-weight:800;color:var(--ink)}.cal .on i{background:var(--sea)}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:7px 0}
+.row span:first-child::first-letter{text-transform:uppercase}
+.row b{height:14px;background:#e4eeee;border-radius:7px;overflow:hidden}.row i{display:block;height:100%;background:var(--sea)}
+.swap{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:center;text-align:left;font:inherit;color:inherit;background:#eaf6f5;border:0;border-radius:10px;padding:12px 14px;margin:8px 0;cursor:pointer;min-height:44px}
+.swap:hover{background:#d8eeec}.swap small{display:block;color:var(--soft);font-size:14px}.swap strong{white-space:nowrap}
+.marked{font-size:18px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.marked span{border-radius:4px;padding:2px 0}
+.note{border-left:0;background:#fff4d6;border-radius:10px;padding:12px 14px;margin:18px 0}
+.err{color:var(--bad);font-weight:600;margin-top:12px}
+.how{background:var(--deep);color:#e3f1f1;padding-block:44px}
+.how h2{color:#fff}.how .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:820px){.how .two{grid-template-columns:minmax(0,1fr)}}
+.how a{color:var(--sun)}.how p{margin:0 0 14px;max-width:62ch}
+</style>
+</head>
+<body>
+<header>
+  <div class="in"><h1>Regret Radar</h1><p>Will this Sri Lankan attraction let you down? Check the risk before the trip, or find out what a review is really saying.</p></div>
+  <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="b" x1="0" x2="1"><stop stop-color="#ffb703" stop-opacity="0"/><stop offset="1" stop-color="#ffe08a" stop-opacity=".75"/></linearGradient></defs>
+    <circle cx="910" cy="95" r="46" fill="#ffb703"/><g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"><circle cx="910" cy="95" r="80"/><circle cx="910" cy="95" r="118"/></g>
+    <path class="sweep" d="M910 95 L1028 95 A118 118 0 0 0 1000 19 Z" fill="url(#b)"/>
+    <path d="M0 175 Q160 120 330 160 T640 150 T960 160 T1200 135 V230 H0Z" fill="#4aa9a4"/>
+    <path d="M610 185 Q616 92 640 84 Q700 70 762 82 Q786 88 800 215 L604 215Z" fill="#b5653a"/><path d="M712 76 Q786 80 794 185 L735 185 Q745 120 712 76Z" fill="#8a4526"/><path d="M632 88 Q700 66 770 85 L764 92 Q700 78 638 95Z" fill="#2f7d4f"/>
+    <path d="M0 200 Q200 165 420 190 T820 182 T1200 188 V230 H0Z" fill="#0b6b62"/><path d="M0 216 Q300 192 640 212 T1200 206 V230 H0Z" fill="#003d47"/>
+  </svg>
+</header>
+<nav><div class="in" role="tablist"><button role="tab" id="t1" aria-controls="p1" aria-selected="true">Before the trip</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false">After the trip</button></div></nav>
+<main class="in">
+  <section id="p1" role="tabpanel" aria-labelledby="t1" class="two">
+    <form id="f1">
+      <h2>Where are you going?</h2>
+      <label for="place" style="margin-top:0">Attraction</label><select id="place"></select>
+      <div class="lab" id="ml">Month of the visit</div><div class="months" id="months" role="group" aria-labelledby="ml"></div>
+      <label for="country">Home country</label><select id="country"></select>
+      <button class="go">Check the risk</button><div class="err" id="e1" role="alert"></div>
+    </form>
+    <div id="r1" aria-live="polite"></div>
+  </section>
+  <section id="p2" role="tabpanel" aria-labelledby="t2" class="two" hidden>
+    <form id="f2">
+      <h2>What did the visitor write?</h2>
+      <label for="text" style="margin-top:0">Review, in English</label><textarea id="text" maxlength="5000" placeholder="Paste or write a review"></textarea>
+      <div class="ex" id="ex"></div>
+      <label for="place2">Attraction (optional)</label><select id="place2"></select>
+      <button class="go">Read the review</button><div class="err" id="e2" role="alert"></div>
+    </form>
+    <div id="r2" aria-live="polite"><p class="soft">Pick an example or paste a review. The sentences that push the result up or down will be coloured.</p></div>
+  </section>
+</main>
+<section class="how"><div class="in two">
+  <div><h2>How it works</h2><p>“Disappointed” means a visitor gave 3 stars or fewer out of 5. The models learned from <span id="n">16,128</span> reviews of 76 attractions, written up to <span id="last">2023</span>.</p><p>Before the trip, a gradient boosting model reads each place's record, its season and its common complaints. After the trip, a stacked ensemble joins word models, boosted trees and a DistilBERT language model.</p></div>
+  <div><h2>How far to trust it</h2><p id="scores"></p><p>People who write reviews are not all visitors, and places change. Use this as a hint, not as a verdict on a place or its people.</p><p>Data: <a href="https://doi.org/10.57967/hf/9407">Sri Lankan Tourism Review Incongruence</a>, from <a href="https://doi.org/10.17632/2nbvx5m4hs.1">Sewwandi (2023)</a>, CC BY 4.0.</p></div>
+</div></section>
+<script>
+{
+const $=i=>document.getElementById(i),pct=x=>Math.round(x*100)+'%'
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';')
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+let month=new Date().getMonth()+1
+const EX={
+ 'Mixed feelings':'The rock itself is stunning and the view from the top is worth every step. But the ticket for foreigners is far too expensive. We queued for over an hour in the heat. The staff at the gate were rude and nobody could tell us where to go.',
+ 'Happy':'We loved every minute here. The gardens were peaceful and beautifully kept. Our guide knew every bird by name. I would come back tomorrow.',
+ 'Quietly unhappy':'The leaflet promised a working factory. On the day we came the machines were off and the tour lasted ten minutes. There was a shop at the end. We had driven two hours to get there.'}
+const person=r=>`<svg viewBox="0 0 24 48" class="${r?'r':''}"><circle cx="12" cy="7" r="6"/><path d="M3 20a6 6 0 0 1 6-5h6a6 6 0 0 1 6 5v13h-4v14H7V33H3z"/></svg>`
+function months(){$('months').innerHTML=M.map((m,i)=>`<button type="button" aria-pressed="${i+1===month}" data-m="${i+1}">${m}</button>`).join('')}
+$('months').onclick=e=>{const b=e.target.closest('button');if(b){month=+b.dataset.m;months();ask1()}}
+async function call(url,body){
+  const r=await fetch(url,body&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  if(!r.ok){const d=(await r.json().catch(()=>({}))).detail;throw Error(typeof d==='string'?d:'Please write at least one full sentence.')}
+  return r.json()}
+async function run(form,err,job){
+  const b=form.querySelector('.go'),t=b.textContent;b.disabled=true;b.textContent='Checking…';$(err).textContent=''
+  try{await job()}catch(e){$(err).textContent=e.message==='Failed to fetch'?'The server did not answer. Try again in a moment.':e.message}
+  b.disabled=false;b.textContent=t}
+const ask1=()=>run($('f1'),'e1',async()=>{
+  const d=await call('/api/before',{place:$('place').value,month,country:$('country').value}),n=Math.round(d.chance*10),top=Math.max(.4,...d.by_month)
+  const diff=d.chance-d.average,cmp=Math.abs(diff)<.03?'about the same as':diff>0?'higher than':'lower than'
+  $('r1').innerHTML=`<div class="tag ${d.level}">${d.level[0].toUpperCase()+d.level.slice(1)} risk</div>
+  <p class="big">${n<1?'Fewer than 1':'About '+n} in 10 visitors to ${esc(d.place)} may leave disappointed</p>
+  <div class="people" role="img" aria-label="${n} of 10 people">${[...Array(10)].map((_,i)=>person(i<n)).join('')}</div>
+  <p class="soft">Predicted risk ${pct(d.chance)} in ${d.month}, ${cmp} the ${pct(d.average)} average. So far ${pct(d.past)} of its ${d.reviews} reviews were unhappy.</p>
+  <h3>Risk by month</h3><div class="cal">${d.by_month.map((p,i)=>`<div class="${i+1===month?'on':''}" title="${M[i]}: ${pct(p)}">${i+1===month?pct(p):''}<i style="height:${p/top*82}px"></i>${M[i][0]}</div>`).join('')}</div>
+  ${d.complaints.length&&d.unhappy>=10?`<h3>What unhappy visitors mention</h3>${d.complaints.map(c=>`<div class="row"><span>${esc(c.theme)}</span><b><i style="width:${c.share*100}%"></i></b><span>${pct(c.share)}</span></div>`).join('')}<p class="soft">Share of its ${d.unhappy} unhappy reviews.</p>`:''}
+  ${d.swaps.length?`<h3>Similar places with a lower risk</h3>${d.swaps.map(s=>`<button class="swap" data-p="${esc(s.place)}"><span>${esc(s.place)}<small>${esc(s.district)} district</small></span><strong>${pct(s.chance)}</strong></button>`).join('')}`:''}`})
+$('r1').onclick=e=>{const b=e.target.closest('.swap');if(b){$('place').value=b.dataset.p;ask1();$('p1').scrollIntoView({block:'start'})}}
+const ask2=()=>run($('f2'),'e2',async()=>{
+  const d=await call('/api/after',{text:$('text').value,place:$('place2').value})
+  const max=Math.max(.05,...d.sentences.map(s=>Math.abs(s.effect)))
+  const tint=e=>Math.abs(e)<.01?'transparent':e>0?`rgba(230,57,70,${.12+.4*e/max})`:`rgba(42,157,143,${.12+.4*-e/max})`
+  const gap=d.expected==null?'':d.chance-d.expected
+  $('r2').innerHTML=`<div class="tag ${d.unhappy?'high':'low'}">${d.unhappy?'Disappointed visitor':'Satisfied visitor'}</div>
+  <p class="big">${pct(d.chance)} chance this visitor was let down</p>
+  <p class="soft">The app calls a review unhappy from ${pct(d.cutoff)} upwards.</p>
+  ${gap===''?'':`<p class="note">Before the trip the risk here was ${pct(d.expected)}. ${gap>.15?'This visit went worse than expected.':gap<-.05?'This visit went better than expected.':'This visit went about as expected.'}</p>`}
+  <h3>Sentence by sentence</h3><p class="marked">${d.sentences.map(s=>`<span style="background:${tint(s.effect)}" title="${s.effect>0?'Raises':'Lowers'} the chance by ${Math.abs(s.effect*100).toFixed(0)} points">${esc(s.text)}</span>`).join('')}</p>
+  <p class="soft">Red sentences raise the chance, green ones lower it. Each was tested by removing it and asking the model again.</p>
+  ${d.themes.length?`<h3>Topics mentioned</h3><p>${d.themes.map(esc).join(', ')}</p>`:''}`})
+$('f1').onsubmit=e=>{e.preventDefault();ask1()}
+$('f2').onsubmit=e=>{e.preventDefault();ask2()}
+$('ex').innerHTML=Object.keys(EX).map(k=>`<button type="button">${k}</button>`).join('')
+$('ex').onclick=e=>{const b=e.target.closest('button');if(b){$('text').value=EX[b.textContent];ask2()}}
+const tab=n=>{for(const i of[1,2]){$('t'+i).setAttribute('aria-selected',i===n);$('p'+i).hidden=i!==n}}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2)
+months()
+call('/api/options').then(o=>{
+  const list=Object.entries(o.places).map(([k,v])=>`<optgroup label="${esc(k)}">${v.map(p=>`<option>${esc(p)}</option>`).join('')}</optgroup>`).join('')
+  $('place').innerHTML=list;$('place2').innerHTML='<option value="">Not sure</option>'+list
+  $('country').innerHTML=o.countries.map(c=>`<option>${esc(c)}</option>`).join('')+'<option value="Other">Another country</option>'
+  $('place').value='Pinnawala Elephant Orphanage';$('country').value='United Kingdom';if(!$('country').value)$('country').value='Other'
+  $('n').textContent=o.reviews.toLocaleString('en');$('last').textContent=o.last
+  if(o.scores)$('scores').textContent=o.scores.text
+  ask1()}).catch(()=>{$('e1').textContent='The server did not answer. Reload the page in a moment.'})
+}
+</script>
+</body>
+</html>

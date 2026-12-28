@@ -1,0 +1,11 @@
+screen,ensemble_minus,gain,low,high
+before,Place's past record,0.0066,-0.0017,0.0145
+before,Logistic Regression,0.0022,-0.0073,0.0116
+before,Decision Tree,0.0324,0.0176,0.0479
+before,LightGBM,-0.0094,-0.0283,0.0084
+before,CatBoost,0.0014,-0.0109,0.0135
+after,Logistic Regression,0.0694,0.0530,0.0869
+after,Decision Tree,0.3964,0.3635,0.4282
+after,LightGBM,0.1159,0.0972,0.1360
+after,Language model,0.0256,0.0159,0.0360
+after,Stack without language model,0.0568,0.0433,0.0714

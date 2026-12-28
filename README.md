@@ -1,0 +1,51 @@
+# Regret Radar
+
+Will a Sri Lankan attraction disappoint you? Regret Radar answers twice:
+
+- **Before the trip**, from the place, month, home country and the place's past record.
+- **After the trip**, from the words of a review, showing which sentences pushed the answer.
+
+**Live app:** https://huggingface.co/spaces/nipuna02/regret-radar
+
+"Disappointed" means 3 stars or fewer out of 5.
+
+## Results
+
+Tested once on 1,964 reviews from 2020 to 2023, after every choice was fixed ([notes](notes/02_model_choice.md)). 17.9% of them were disappointed.
+
+| Screen | Model | Average precision | Precision | Recall | F1 |
+|---|---|---|---|---|---|
+| After | Logistic Regression (baseline) | 0.831 | 0.705 | 0.761 | 0.732 |
+| After | **Stacked ensemble with DistilBERT** | **0.874** | 0.798 | 0.776 | 0.787 |
+| Before | Logistic Regression (baseline) | **0.383** | 0.336 | 0.565 | 0.421 |
+| Before | LightGBM (used in the app) | 0.340 | 0.310 | 0.611 | 0.411 |
+
+The review reader clearly beats its baseline. The before-trip model does not: LightGBM was ahead in development but lost to Logistic Regression on the test. Most disappointment cannot be seen coming from the place, month and country alone.
+
+## Run
+
+    pip install -r requirements.txt
+    python src/get_data.py          # download the reviews
+    python src/clean.py             # clean them and write the log
+    python src/baselines.py         # first baselines
+    python src/embed.py             # DistilBERT numbers for each review
+    python src/tune.py              # search for settings, 2016 to 2018
+    python src/evaluate.py valid    # compare models on 2019
+    python src/evaluate.py test     # final test, 2020 to 2023
+    python src/figures.py           # charts
+    python src/radar.py             # build the app's models
+    python -m pytest tests
+    uvicorn app.main:app --port 7860
+
+Tested with Python 3.9.
+
+## Limits
+
+People who write reviews are not all visitors, the text is English only, and there are few reviews after 2020. Treat the answer as a hint, not a verdict on a place.
+
+## Credits
+
+- Sewwandi, T. (2023). Tourism and Travel Reviews: Sri Lankan Destinations (Version 1). Mendeley Data. https://doi.org/10.17632/2nbvx5m4hs.1 (CC BY 4.0)
+- UOM-CSE-E23. Sri Lankan Tourism Review Sentiment-Rating Incongruence Dataset. https://doi.org/10.57967/hf/9407 (CC BY 4.0)
+- DistilBERT fine-tuned on SST-2: https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english
+- scikit-learn, LightGBM, CatBoost, Transformers, PyTorch, FastAPI

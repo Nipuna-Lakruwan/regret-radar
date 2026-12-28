@@ -1,0 +1,11 @@
+screen,chosen,compared_with,gain,low,high
+before,LightGBM,Place's past record,-0.0186,-0.0392,0.0041
+before,LightGBM,Logistic Regression,-0.0408,-0.0638,-0.0181
+before,LightGBM,Decision Tree,-0.0199,-0.0498,0.0108
+before,LightGBM,CatBoost,-0.0077,-0.0213,0.0052
+before,LightGBM,Stacked ensemble,-0.0127,-0.0281,0.0010
+after,Stacked ensemble,Logistic Regression,0.0425,0.0237,0.0618
+after,Stacked ensemble,Decision Tree,0.4004,0.3548,0.4456
+after,Stacked ensemble,LightGBM,0.1083,0.0821,0.1378
+after,Stacked ensemble,Language model,0.0309,0.0199,0.0437
+after,Stacked ensemble,Stack without language model,0.0414,0.0244,0.0595

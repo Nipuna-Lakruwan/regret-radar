@@ -1,0 +1,18 @@
+{
+  "fit": {
+    "reviews": 6383,
+    "disappointed": 0.2228
+  },
+  "tune": {
+    "reviews": 3757,
+    "disappointed": 0.2113
+  },
+  "valid": {
+    "reviews": 4024,
+    "disappointed": 0.1829
+  },
+  "test": {
+    "reviews": 1964,
+    "disappointed": 0.1792
+  }
+}
