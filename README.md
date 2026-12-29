@@ -24,6 +24,10 @@ Tested once on 1,964 reviews from 2020 to 2023, after every choice was fixed ([n
 
 The review reader clearly beats its baseline. The before-trip model does not: LightGBM was ahead in development but lost to Logistic Regression on the test. Most disappointment cannot be seen coming from the place, month and country alone.
 
+## Notebook
+
+[Regret_Radar.ipynb](Regret_Radar.ipynb) shows the whole project in one place with its results: cleaning, features, tuning, model comparison and the final test. It takes about 4 minutes on a laptop once the DistilBERT numbers are saved.
+
 ## Run
 
     pip install -r requirements.txt
